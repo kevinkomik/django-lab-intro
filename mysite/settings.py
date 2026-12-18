@@ -18,10 +18,12 @@ CSRF_TRUSTED_ORIGINS = [
     # Replit
     "https://*.replit.dev",
     "https://*.repl.co",
-    # GitHub Codespaces: публичный адрес порта выглядит как <имя>-8000.app.github.dev
+    # GitHub Codespaces: публичный адрес порта выглядит как <имя>-8000.app.github.dev,
+    # а при пробросе порта в редактор — https://localhost:8000
     "https://*.app.github.dev",
-    # добавлено, чтобы проект запускался и локально
+    "https://localhost:8000",
     "http://localhost:8000",
+    "https://127.0.0.1:8000",
     "http://127.0.0.1:8000",
 ]
 
