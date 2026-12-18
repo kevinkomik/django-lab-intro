@@ -1,0 +1,12 @@
+# Конфигурация Replit: что запускать по кнопке Run
+run = "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+entrypoint = "manage.py"
+modules = ["python-3.12"]
+
+[nix]
+channel = "stable-24_05"
+
+# Порт 8000 открывается наружу — его и показывает кнопка webview
+[[ports]]
+localPort = 8000
+externalPort = 80
