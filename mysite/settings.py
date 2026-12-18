@@ -15,8 +15,11 @@ DEBUG = True
 ALLOWED_HOSTS = ["*"]
 
 CSRF_TRUSTED_ORIGINS = [
+    # Replit
     "https://*.replit.dev",
     "https://*.repl.co",
+    # GitHub Codespaces: публичный адрес порта выглядит как <имя>-8000.app.github.dev
+    "https://*.app.github.dev",
     # добавлено, чтобы проект запускался и локально
     "http://localhost:8000",
     "http://127.0.0.1:8000",
