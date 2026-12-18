@@ -1,0 +1,28 @@
+{% extends "core/base.html" %}
+
+{% block title %}Hello, Django!{% endblock %}
+
+{% block content %}
+  <h1>Hello, Django!</h1>
+
+  <p class="lead">
+    Это первое представление из лабораторной работы. Дальше — модель
+    <code>Medicine</code>, админка и страницы со списком лекарств.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-value">{{ total }}</div>
+      <div class="card-label">всего лекарств</div>
+    </div>
+    <div class="card">
+      <div class="card-value">{{ expired }}</div>
+      <div class="card-label">просрочено</div>
+    </div>
+  </div>
+
+  <p>
+    <a class="button" href="{% url 'medicine-list' %}">Открыть список лекарств</a>
+    <a class="button button-secondary" href="{% url 'medicine-add' %}">Добавить лекарство</a>
+  </p>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "core/base.html" %}
+
+{% block title %}Лекарства{% endblock %}
+
+{% block content %}
+  <h1>Лекарства</h1>
+
+  <p class="lead">Всего записей: {{ medicines|length }}. Нажмите на название, чтобы открыть карточку.</p>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Название</th>
+        <th>Дозировка</th>
+        <th>Годен до</th>
+        <th>Количество</th>
+        <th>Состояние</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for medicine in medicines %}
+        <tr>
+          <td><a href="{% url 'medicine-detail' medicine.pk %}">{{ medicine.name }}</a></td>
+          <td>{{ medicine.dosage }}</td>
+          <td>{{ medicine.expiry_date|date:"d.m.Y" }}</td>
+          <td>{{ medicine.quantity }} шт.</td>
+          <td>
+            {% if medicine.is_expired %}
+              <span class="badge badge-danger">просрочено</span>
+            {% elif medicine.days_left <= 30 %}
+              <span class="badge badge-warning">осталось {{ medicine.days_left }} дн.</span>
+            {% else %}
+              <span class="badge badge-ok">годен</span>
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="5" class="empty">Записей пока нет. <a href="{% url 'medicine-add' %}">Добавьте первое лекарство</a>.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% if is_paginated %}
+    <p class="pagination">
+      {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">← назад</a>
+      {% endif %}
+      <span>страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">вперёд →</a>
+      {% endif %}
+    </p>
+  {% endif %}
+{% endblock %}

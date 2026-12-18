@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Домашняя аптечка{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="{% url 'home' %}">Домашняя аптечка</a>
+    <nav class="nav">
+      <a href="{% url 'medicine-list' %}">Лекарства</a>
+      <a href="{% url 'medicine-add' %}">Добавить</a>
+      <a href="/admin/">Админка</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    Лабораторная работа «Знакомство с Django» · вариант 8 «Домашняя аптечка»
+  </footer>
+</body>
+</html>
